@@ -1,0 +1,29 @@
+config ZMK_RUNTIME_HOLD_TAP
+    bool "Hold-taps whose tapping term can be changed at runtime"
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_RUNTIME_HOLD_TAP_ENABLED
+    help
+      Hold-tap nodes with compatible "zmk,behavior-runtime-hold-tap" behave exactly like ZMK's
+      hold-tap (the code is ZMK's own, copied at build time), and their tapping term can be
+      changed from ZMK Studio (custom RPC) and is kept in settings.
+
+if ZMK_RUNTIME_HOLD_TAP
+
+config ZMK_RUNTIME_HOLD_TAP_MAX_INSTANCES
+    int "Max runtime hold-tap behaviors (&mt, &lt, your own hold-taps…)"
+    default 8
+
+config ZMK_RUNTIME_HOLD_TAP_MAX_HELD
+    int "Max simultaneously held runtime hold-taps"
+    default 10
+
+config ZMK_RUNTIME_HOLD_TAP_MAX_CAPTURED_EVENTS
+    int "Max captured events while runtime hold-taps are undecided"
+    default 40
+
+config ZMK_RUNTIME_HOLD_TAP_STUDIO_RPC
+    bool "Change the tapping term from ZMK Studio (custom RPC, cormoran's ZMK fork)"
+    default y
+    depends on ZMK_STUDIO
+
+endif

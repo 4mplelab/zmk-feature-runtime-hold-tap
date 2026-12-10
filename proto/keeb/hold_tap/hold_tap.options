@@ -1,0 +1,5 @@
+keeb.hold_tap.ErrorResponse.message max_size:64
+keeb.hold_tap.HoldTap.name max_size:32
+keeb.hold_tap.SetRequest.name max_size:32
+keeb.hold_tap.ResetRequest.name max_size:32
+keeb.hold_tap.State.hold_taps max_count:8

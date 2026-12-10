@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package keeb.hold_tap;
+
+// Each runtime hold-tap (&mt, &lt, your own hold-taps) by its devicetree device name ("mod_tap"…).
+enum Flavor {
+    FLAVOR_HOLD_PREFERRED = 0;
+    FLAVOR_BALANCED = 1;
+    FLAVOR_TAP_PREFERRED = 2;
+    FLAVOR_TAP_UNLESS_INTERRUPTED = 3;
+}
+
+message Params {
+    uint32 tapping_term_ms = 1;
+    int32 quick_tap_ms = 2;          // -1: off (ZMK's default)
+    int32 require_prior_idle_ms = 3; // -1: off (ZMK's default)
+    Flavor flavor = 4;
+    bool retro_tap = 5;
+    bool hold_while_undecided = 6;
+    bool hold_while_undecided_linger = 7;
+    bool hold_trigger_on_release = 8;
+}
+
+message HoldTap {
+    string name = 1;
+    Params current = 2;
+    Params defaults = 3; // the devicetree values
+}
+
+message ListRequest {}
+message SetRequest {
+    string name = 1;
+    Params params = 2;
+    bool persist = 3; // false: works at once but is dropped on restart or Discard
+}
+message ResetRequest {
+    string name = 1;
+    bool persist = 2;
+}
+message SaveRequest {}
+message DiscardRequest {}
+
+message Request {
+    oneof request_type {
+        ListRequest list = 1;
+        SetRequest set = 2;
+        ResetRequest reset = 3;
+        SaveRequest save = 4;
+        DiscardRequest discard = 5;
+    }
+}
+
+message State {
+    repeated HoldTap hold_taps = 1;
+    bool has_unsaved_changes = 2;
+    uint32 min_ms = 3;
+    uint32 max_ms = 4;
+}
+message ErrorResponse { string message = 1; }
+
+message Response {
+    oneof response_type {
+        ErrorResponse error = 1;
+        State state = 2; // every request answers with the whole state
+    }
+}
